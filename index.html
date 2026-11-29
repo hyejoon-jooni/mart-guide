@@ -197,6 +197,7 @@ html[lang=vi] .front h2,html[lang=vi] .front p,html[lang=vi] .pinfo b,html[lang=
 .rc-ing{background:#fff;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,.06);padding:0 8px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .rc-ingimg{width:100%;aspect-ratio:1;display:grid;place-items:center}
 .rc-ingimg img{max-width:62%;max-height:74%;object-fit:contain}
+.rc-ingimg.fix img{width:110px;height:110px;max-width:none;max-height:none}
 .rc-ing b{font-size:14px;line-height:1.5;font-weight:500;color:var(--cap1);letter-spacing:-.28px}
 .rc-ing span{font-size:14px;line-height:1.5;font-weight:400;color:var(--cap2);letter-spacing:-.28px}
 .rc-steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:4px 20px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -526,7 +527,7 @@ function renderRecipe(id,n){
   $('s-recipe').innerHTML=`<div class="rcp" style="--fg:${r.bg}">
    <div class="rc-food"><div class="rc-dish${R.photo?' big':''}">${img(R.dish)?`<img src="${R.dish}" alt="">`:ph(r.e,'dish')}</div><div><h2>${withFlags(title)}</h2><p>${esc(desc)}</p></div></div>
    <section class="rc-sec"><h3 class="rc-h">${esc(L.ing(R.serves))}</h3><hr class="rc-line">
-    <div class="rc-ings">${R.ing.map(i=>`<div class="rc-ing"><div class="rc-ingimg">${img(i.img)?`<img src="${i.img}" alt="" loading="lazy" decoding="async">`:ph(i.e||'🥄','ing')}</div><b>${esc(i.name[S.lang])}</b>${i.loc?`<span>${esc(i.loc[S.lang])}</span>`:''}</div>`).join('')}</div></section>
+    <div class="rc-ings">${R.ing.map(i=>`<div class="rc-ing"><div class="rc-ingimg${R.photo?' fix':''}">${img(i.img)?`<img src="${i.img}" alt="" loading="lazy" decoding="async">`:ph(i.e||'🥄','ing')}</div><b>${esc(i.name[S.lang])}</b>${i.loc?`<span>${esc(i.loc[S.lang])}</span>`:''}</div>`).join('')}</div></section>
    <section class="rc-sec"><h3 class="rc-h">${esc(L.howT)}</h3><p class="rc-sub">${esc(howS)}</p>
     <div class="rc-steps" id="rcSteps" tabindex="0">${R.steps.map((s,k)=>`<article class="rc-step"><div class="rc-stepimg${R.photo&&!s.img.endsWith('.png')?' photo':''}">${img(s.img)?(R.photo&&!s.img.endsWith('.png')?`<img class="bg" src="${s.img}" alt="" aria-hidden="true" loading="lazy"><img class="fg" src="${s.img}" alt="" loading="lazy" decoding="async">`:`<img src="${s.img}" alt="" loading="lazy" decoding="async">`):ph(s.e||r.e)}</div><div class="rc-steptx"><b>${k+1}. ${esc(s.t[S.lang])}</b><p>${esc(s.d[S.lang])}</p></div></article>`).join('')}</div></section>
   </div>`;
