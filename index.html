@@ -185,6 +185,7 @@ html[lang=vi] .front h2,html[lang=vi] .front p,html[lang=vi] .pinfo b,html[lang=
 .rcp{padding:12px 20px 64px;display:flex;flex-direction:column;gap:48px}
 .rc-food{display:flex;gap:14px;align-items:flex-start}
 .rc-dish{width:116px;height:116px;flex:none;display:grid;place-items:center}
+.rc-dish.big img{transform:scale(1.5)}
 .rc-dish img{width:116px;height:116px;object-fit:contain}
 .rc-food h2{margin:0;font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.4px;color:var(--title)}
 .rc-food p{margin:4px 0 0;font-size:14px;line-height:1.5;font-weight:400;color:var(--cap1);letter-spacing:-.28px}
@@ -523,7 +524,7 @@ function renderRecipe(id,n){
   const ph=(e,cls='')=>`<span class="rc-ph ${cls}" aria-hidden="true">${e}</span>`;
   document.documentElement.lang=S.lang;theme(null);$('app').style.setProperty('--page','#f2f4f6');bar('recipe',L.bar);
   $('s-recipe').innerHTML=`<div class="rcp" style="--fg:${r.bg}">
-   <div class="rc-food"><div class="rc-dish">${img(R.dish)?`<img src="${R.dish}" alt="">`:ph(r.e,'dish')}</div><div><h2>${withFlags(title)}</h2><p>${esc(desc)}</p></div></div>
+   <div class="rc-food"><div class="rc-dish${R.photo?' big':''}">${img(R.dish)?`<img src="${R.dish}" alt="">`:ph(r.e,'dish')}</div><div><h2>${withFlags(title)}</h2><p>${esc(desc)}</p></div></div>
    <section class="rc-sec"><h3 class="rc-h">${esc(L.ing(R.serves))}</h3><hr class="rc-line">
     <div class="rc-ings">${R.ing.map(i=>`<div class="rc-ing"><div class="rc-ingimg">${img(i.img)?`<img src="${i.img}" alt="" loading="lazy" decoding="async">`:ph(i.e||'🥄','ing')}</div><b>${esc(i.name[S.lang])}</b>${i.loc?`<span>${esc(i.loc[S.lang])}</span>`:''}</div>`).join('')}</div></section>
    <section class="rc-sec"><h3 class="rc-h">${esc(L.howT)}</h3><p class="rc-sub">${esc(howS)}</p>
