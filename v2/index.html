@@ -394,14 +394,15 @@ function watchGaze(v,det){
 /* ---------- 2. 인사말 듣기 ---------- */
 function listen(){
   cleanup();
-  root.innerHTML=`<header class="top"><h1 class="rot" id="vHdr"></h1></header>
+  root.innerHTML=`<header class="top"><h1 id="vHdr"></h1></header>
    <div class="lis"><div class="micc" id="vMic"><img src="../assets/v2/mic_hd.png" alt=""></div>
    <h2 class="h2 rot" id="vMsg"></h2><p class="b1" id="vHeard"></p>
    <div class="grid">${ORDER.map(l=>`<button data-l="${l}"><span class="fw">${flag(l)}</span><span>${HELLO[l]}</span></button>`).join('')}</div></div>`;
   let i=0;const H=document.getElementById('vHdr'),M=document.getElementById('vMsg'),E=document.getElementById('vHeard');let got=false;
-  const set=()=>{const l=ORDER[i];H.textContent=HDR[l];M.textContent=SAY[l];if(!got)E.textContent=LIS[l]+'…';H.lang=M.lang=l};
-  set();every(()=>{H.style.opacity=M.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;set();H.style.opacity=M.style.opacity=1},300)},2500);
-  heardHook=s=>{got=true;E.textContent=s};
+  H.textContent=HDR.ko;E.textContent='“ … ”';
+  const set=()=>{const l=ORDER[i];M.textContent=SAY[l];M.lang=l};
+  set();every(()=>{M.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;set();M.style.opacity=1},300)},3000);
+  heardHook=s=>{E.textContent=s};
   root.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>pick(b.dataset.l,'tap'));
   meter();
   listenMatch();
