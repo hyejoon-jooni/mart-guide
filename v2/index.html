@@ -264,12 +264,13 @@ let mode=qs.get('mode')==='whisper'?'whisper':(store.get('nfc.v2mode')||'match')
 const css=`
 #v2{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;align-items:center;font-family:Pretendard,system-ui,sans-serif;color:#2c2c39;overflow:hidden}
 #v2 .st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:440px;padding:24px;box-sizing:border-box;text-align:center}
-#v2 .idle{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 130px)}
-#v2 .ttl{font-size:56px;line-height:1.15;font-weight:800;letter-spacing:-1.4px;color:#2c2c39;white-space:nowrap}
+#v2 .idle{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 108px)}
+#v2 .big4{font-size:96px;line-height:1;font-weight:800;letter-spacing:-2px;color:#2c2c39}
+#v2 .ttl{margin-top:10px;font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.5px;color:#2c2c39;white-space:nowrap}
 #v2 .ttl .ai{font-family:Pretendard,system-ui}
-#v2 .tsub{margin-top:12px;font-size:24px;line-height:1.4;font-weight:600;letter-spacing:-.5px;color:#63636c}
+#v2 .tsub{margin-top:8px;font-size:24px;line-height:1.4;font-weight:600;letter-spacing:-.5px;color:#63636c}
 #v2 .rot{transition:opacity .3s}
-#v2 .illu{width:268px;max-width:80%;height:auto;max-height:none;margin:48px 0 56px}
+#v2 .illu{width:268px;max-width:80%;height:auto;max-height:none;margin:52px 0 60px}
 #v2 html[lang=ja] .ttl,#v2 .ja .ttl{letter-spacing:0}
 #v2 .ring{position:relative;width:118px;height:118px}
 #v2 .ring video{position:absolute;inset:9px;width:100px;height:100px;border-radius:50%;object-fit:cover;transform:scaleX(-1);background:#f2f4f6}
@@ -306,14 +307,14 @@ function rotate(el,dict){let i=0;el.textContent=dict[ORDER[0]];every(()=>{el.sty
 
 function rotateIdle(){
   const a=document.getElementById('vTtl'),b=document.getElementById('vFind');let i=0;
-  const set=()=>{const l=ORDER[i];a.innerHTML='<span class="ai">4A</span> '+AISLE[l];b.textContent=FIND[l];a.lang=b.lang=l;
-    const fit=()=>{a.style.fontSize='';const w=a.parentNode.clientWidth-8;if(a.scrollWidth>w)a.style.fontSize=Math.floor(56*w/a.scrollWidth)+'px'};fit()};
+  const set=()=>{const l=ORDER[i];a.textContent=AISLE[l];b.textContent=FIND[l];a.lang=b.lang=l;
+    const fit=()=>{a.style.fontSize='';const w=a.parentNode.clientWidth-8;if(a.scrollWidth>w)a.style.fontSize=Math.floor(26*w/a.scrollWidth)+'px'};fit()};
   set();every(()=>{a.style.opacity=b.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;set();a.style.opacity=b.style.opacity=1},300)},2500);
 }
 /* ---------- 1. 대기 화면 + 응시 감지 ---------- */
 function idle(){
   cleanup();
-  root.innerHTML=`<div class="st idle"><div class="ttl rot" id="vTtl"></div><div class="tsub rot" id="vFind"></div>
+  root.innerHTML=`<div class="st idle"><div class="big4">4A</div><div class="ttl rot" id="vTtl"></div><div class="tsub rot" id="vFind"></div>
    <img class="illu" src="../assets/v2/sauces.png" alt="">
    <div class="ring" id="vRing"><video id="vCam" playsinline muted autoplay></video>
     <svg viewBox="0 0 118 118"><circle class="bgc" cx="59" cy="59" r="54.5"/><circle class="fgc" id="vArc" cx="59" cy="59" r="54.5" stroke-dasharray="342.4" stroke-dashoffset="342.4"/></svg></div>
