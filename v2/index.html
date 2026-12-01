@@ -255,6 +255,8 @@ const NAME={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文',vi:'Ti�
 const HELLO={ko:'안녕하세요',en:'Hello',ja:'こんにちは',zh:'你好',vi:'Xin chào',ru:'Здравствуйте'};
 const LOOK={ko:'화면을 2초간 바라봐 주세요',en:'Look at the screen for 2 seconds',ja:'画面を2秒間見つめてください',zh:'请注视屏幕2秒',vi:'Hãy nhìn vào màn hình 2 giây',ru:'Посмотрите на экран 2 секунды'};
 const SAY={ko:'우리말로 인사해 주세요',en:'Say hello in your language',ja:'あなたの言葉で挨拶してください',zh:'请用您的语言打招呼',vi:'Hãy chào bằng ngôn ngữ của bạn',ru:'Поздоровайтесь на своём языке'};
+const AISLE={ko:'소스류',en:'Sauces',ja:'ソース類',zh:'酱料类',vi:'Nước sốt',ru:'Соусы'};
+const FIND={ko:'식재료를 찾아보세요!',en:'Find your ingredients!',ja:'食材を探してみよう！',zh:'来找找食材吧！',vi:'Hãy tìm nguyên liệu!',ru:'Найдите ингредиенты!'};
 const TAP={ko:'화면을 터치해 시작하기',en:'Tap to start',ja:'タップして開始',zh:'点击开始',vi:'Chạm để bắt đầu',ru:'Нажмите, чтобы начать'};
 const qs=new URLSearchParams(location.search);
 let mode=qs.get('mode')==='whisper'?'whisper':(store.get('nfc.v2mode')||'match');
@@ -262,12 +264,18 @@ let mode=qs.get('mode')==='whisper'?'whisper':(store.get('nfc.v2mode')||'match')
 const css=`
 #v2{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;align-items:center;font-family:Pretendard,system-ui,sans-serif;color:#2c2c39;overflow:hidden}
 #v2 .st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:440px;padding:24px;box-sizing:border-box;text-align:center}
-#v2 .prod{width:150px;height:200px;object-fit:contain;margin-bottom:28px}
-#v2 .ring{position:relative;width:132px;height:132px;margin-bottom:28px}
-#v2 .ring video{position:absolute;inset:10px;width:112px;height:112px;border-radius:50%;object-fit:cover;transform:scaleX(-1);background:#f2f4f6}
+#v2 .idle{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 130px)}
+#v2 .ttl{font-size:56px;line-height:1.15;font-weight:800;letter-spacing:-1.4px;color:#2c2c39;white-space:nowrap}
+#v2 .ttl .ai{font-family:Pretendard,system-ui}
+#v2 .tsub{margin-top:12px;font-size:24px;line-height:1.4;font-weight:600;letter-spacing:-.5px;color:#63636c}
+#v2 .rot{transition:opacity .3s}
+#v2 .illu{width:268px;max-width:80%;height:auto;max-height:none;margin:48px 0 56px}
+#v2 html[lang=ja] .ttl,#v2 .ja .ttl{letter-spacing:0}
+#v2 .ring{position:relative;width:118px;height:118px}
+#v2 .ring video{position:absolute;inset:9px;width:100px;height:100px;border-radius:50%;object-fit:cover;transform:scaleX(-1);background:#f2f4f6}
 #v2 .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-#v2 .ring circle{fill:none;stroke-width:6}
-#v2 .ring .bgc{stroke:#f2f4f6}#v2 .ring .fgc{stroke:#3182f6;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
+#v2 .ring circle{fill:none;stroke-width:9}
+#v2 .ring .bgc{stroke:#6f7078}#v2 .ring video{background:#d9d9d9}#v2 .ring .fgc{stroke:#3182f6;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
 #v2 .msg{font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.4px;min-height:56px;transition:opacity .3s}
 #v2 .sub{margin-top:8px;font-size:14px;color:#9b9ba2;min-height:20px}
 #v2 .btn{margin-top:24px;border:0;border-radius:12px;background:#3182f6;color:#fff;font:600 16px/1 Pretendard,system-ui;padding:16px 24px}
@@ -296,22 +304,29 @@ const every=(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t};
 function cleanup(){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];stopFns.forEach(f=>{try{f()}catch(e){}});stopFns=[];}
 function rotate(el,dict){let i=0;el.textContent=dict[ORDER[0]];every(()=>{el.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;el.textContent=dict[ORDER[i]];el.style.opacity=1},300)},2200)}
 
+function rotateIdle(){
+  const a=document.getElementById('vTtl'),b=document.getElementById('vFind');let i=0;
+  const set=()=>{const l=ORDER[i];a.innerHTML='<span class="ai">4A</span> '+AISLE[l];b.textContent=FIND[l];a.lang=b.lang=l;
+    const fit=()=>{a.style.fontSize='';const w=a.parentNode.clientWidth-8;if(a.scrollWidth>w)a.style.fontSize=Math.floor(56*w/a.scrollWidth)+'px'};fit()};
+  set();every(()=>{a.style.opacity=b.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;set();a.style.opacity=b.style.opacity=1},300)},2500);
+}
 /* ---------- 1. 대기 화면 + 응시 감지 ---------- */
 function idle(){
   cleanup();
-  root.innerHTML=`<div class="st"><img class="prod" src="${IMG[pid]}" alt="">
-   <div class="ring" id="vRing" hidden><video id="vCam" playsinline muted autoplay></video>
-    <svg viewBox="0 0 132 132"><circle class="bgc" cx="66" cy="66" r="62"/><circle class="fgc" id="vArc" cx="66" cy="66" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/></svg></div>
-   <div class="msg" id="vMsg"></div><div class="sub" id="vSub"></div>
+  root.innerHTML=`<div class="st idle"><div class="ttl rot" id="vTtl"></div><div class="tsub rot" id="vFind"></div>
+   <img class="illu" src="../assets/v2/sauces.png" alt="">
+   <div class="ring" id="vRing"><video id="vCam" playsinline muted autoplay></video>
+    <svg viewBox="0 0 118 118"><circle class="bgc" cx="59" cy="59" r="54.5"/><circle class="fgc" id="vArc" cx="59" cy="59" r="54.5" stroke-dasharray="342.4" stroke-dashoffset="342.4"/></svg></div>
+   <div class="sub" id="vSub"></div>
    <button class="btn" id="vStart" hidden></button></div>`;
-  rotate(document.getElementById('vMsg'),LOOK);
+  rotateIdle();
+  if(qs.has('idle'))return;
   const b=document.getElementById('vStart');
   start().catch(()=>{b.hidden=false;rotate(b,TAP);b.onclick=()=>{b.hidden=true;start().catch(e=>{document.getElementById('vSub').textContent='카메라를 쓸 수 없어요 · '+(e.name||e);later(listen,1500)})}});
 }
 async function start(){
   if(!stream)stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:true});
   const v=document.getElementById('vCam');v.srcObject=stream;await v.play();
-  document.getElementById('vRing').hidden=false;
   const det=await faceDetector();
   watchGaze(v,det);
 }
@@ -351,7 +366,7 @@ function watchGaze(v,det){
       try{const r=det.async?await det.detect(v):det.detect(v,now);ok=r.length>0&&facing(r[0],v)}catch(e){}
       busy=false;
       held=ok?held+dt:Math.max(0,held-dt*2);
-      arc.style.strokeDashoffset=389.6*(1-Math.min(held/2000,1));
+      arc.style.strokeDashoffset=342.4*(1-Math.min(held/2000,1));
       if(held>=2000){alive=false;return listen()}
     }
     requestAnimationFrame(tick);
