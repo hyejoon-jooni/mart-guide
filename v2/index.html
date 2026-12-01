@@ -247,16 +247,17 @@ window.__V2=function(ctx){
 const {S,store,route,P,IMG,T,FLAGPNG,openSettings}=ctx;
 const h=location.hash.slice(1),pid=h.split('-')[0];
 if(!P[pid]||h.includes('-'))return route();
+/* 최초 1회만: 언어·통화가 이미 저장돼 있으면 바로 상품 카드 (?reset 으로 다시 보기) */
+const _qs=new URLSearchParams(location.search);
+if(_qs.has('reset')){try{localStorage.removeItem('nfc.lang');localStorage.removeItem('nfc.cur')}catch(e){}S.cur='';history.replaceState(null,'',location.pathname+location.hash)}
+else if(store.get('nfc.lang')&&store.get('nfc.cur'))return route();
 
 const ORDER=['ko','en','ja','zh','vi','ru'];
 const CURMAP={ko:'KRW',en:'USD',ja:'JPY',zh:'CNY',vi:'VND',ru:'RUB'};
 const FL={ko:'kr',en:'us',ja:'jp',zh:'cn',vi:'vn',ru:'ru'};
 const NAME={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文',vi:'Tiếng Việt',ru:'Русский'};
 const HELLO={ko:'안녕하세요',en:'Hello',ja:'こんにちは',zh:'你好',vi:'Xin chào',ru:'Здравствуйте'};
-const LOOK={ko:'화면을 2초간 바라봐 주세요',en:'Look at the screen for 2 seconds',ja:'画面を2秒間見つめてください',zh:'请注视屏幕2秒',vi:'Hãy nhìn vào màn hình 2 giây',ru:'Посмотрите на экран 2 секунды'};
 const SAY={ko:'우리말로 인사해주세요',en:'Say hello in your language',ja:'あなたの言葉で挨拶してください',zh:'请用您的语言打招呼',vi:'Hãy chào bằng ngôn ngữ của bạn',ru:'Поздоровайтесь на своём языке'};
-const AISLE={ko:'소스류',en:'Sauces',ja:'ソース類',zh:'酱料类',vi:'Nước sốt',ru:'Соусы'};
-const FIND={ko:'식재료를 찾아보세요!',en:'Find your ingredients!',ja:'食材を探してみよう！',zh:'来找找食材吧！',vi:'Hãy tìm nguyên liệu!',ru:'Найдите ингредиенты!'};
 const HDR={ko:'언어 및 통화 설정',en:'Language & currency',ja:'言語と通貨の設定',zh:'语言和货币设置',vi:'Ngôn ngữ và tiền tệ',ru:'Язык и валюта'};
 const LIS={ko:'듣고 있어요',en:'Listening',ja:'聞いています',zh:'正在聆听',vi:'Đang nghe',ru:'Слушаю'};
 const DONE={
@@ -320,76 +321,6 @@ const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
 const every=(f,ms)=>{const t=setInterval(f,ms);timers.push(t);return t};
 function cleanup(){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];stopFns.forEach(f=>{try{f()}catch(e){}});stopFns=[];}
 function rotate(el,dict){let i=0;el.textContent=dict[ORDER[0]];every(()=>{el.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;el.textContent=dict[ORDER[i]];el.style.opacity=1},300)},2200)}
-
-function rotateIdle(){
-  const a=document.getElementById('vTtl'),b=document.getElementById('vFind');let i=0;
-  const set=()=>{const l=ORDER[i];a.textContent=AISLE[l];b.textContent=FIND[l];a.lang=b.lang=l;
-    const fit=()=>{a.style.fontSize='';const w=a.parentNode.clientWidth-8;if(a.scrollWidth>w)a.style.fontSize=Math.floor(26*w/a.scrollWidth)+'px'};fit()};
-  set();every(()=>{a.style.opacity=b.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;set();a.style.opacity=b.style.opacity=1},300)},2500);
-}
-/* ---------- 1. 대기 화면 + 응시 감지 ---------- */
-function idle(){
-  cleanup();
-  root.innerHTML=`<div class="st idle"><div class="big4">4A</div><div class="ttl rot" id="vTtl"></div><div class="tsub rot" id="vFind"></div>
-   <img class="illu" src="../assets/v2/sauces.png" alt="">
-   <div class="ring" id="vRing"><video id="vCam" playsinline muted autoplay></video>
-    <svg viewBox="0 0 118 118"><circle class="bgc" cx="59" cy="59" r="54.5"/><circle class="fgc" id="vArc" cx="59" cy="59" r="54.5" stroke-dasharray="342.4" stroke-dashoffset="342.4"/></svg></div>
-   <div class="sub" id="vSub"></div>
-   <button class="btn" id="vStart" hidden></button></div>`;
-  rotateIdle();
-  const b=document.getElementById('vStart');
-  start().catch(()=>{b.hidden=false;rotate(b,TAP);b.onclick=()=>{b.hidden=true;start().catch(e=>{document.getElementById('vSub').textContent='카메라를 쓸 수 없어요 · '+(e.name||e);later(listen,1500)})}});
-}
-async function start(){
-  if(!stream)stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:true});
-  const v=document.getElementById('vCam');v.srcObject=stream;await v.play();
-  const det=await faceDetector();
-  watchGaze(v,det);
-}
-let _det=null;
-async function faceDetector(){
-  if(_det)return _det;
-  const sub=document.getElementById('vSub');if(sub)sub.textContent='…';
-  try{
-    const V=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
-    const fs=await V.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
-    const mk=dg=>V.FaceDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite',delegate:dg},runningMode:'VIDEO',minDetectionConfidence:.6});
-    let d;try{d=await mk('GPU')}catch(e){d=await mk('CPU')}
-    _det={kind:'mp',detect:(v,t)=>d.detectForVideo(v,t).detections};
-  }catch(e){
-    if('FaceDetector' in window){const fd=new window.FaceDetector({fastMode:true});_det={kind:'native',async:true,detect:v=>fd.detect(v)}}
-    else _det={kind:'none'};
-  }
-  if(sub)sub.textContent='';
-  return _det;
-}
-/* 정면을 보고 있는지: 코가 두 눈 가운데에 있고 얼굴이 충분히 큼 */
-function facing(d,v){
-  if(_det.kind==='native')return !!d;
-  const k=d.keypoints;if(!k||k.length<3)return d.categories?.[0]?.score>.7;
-  const [re,le,no]=k,mid=(re.x+le.x)/2,ew=Math.abs(le.x-re.x);
-  const w=d.boundingBox.width/(v.videoWidth||640);
-  return ew>0&&Math.abs(no.x-mid)<ew*.28&&w>.18;
-}
-function watchGaze(v,det){
-  const arc=document.getElementById('vArc');let held=0,lastT=performance.now(),busy=false,alive=true;
-  stopFns.push(()=>alive=false);
-  if(det.kind==='none'){document.getElementById('vSub').textContent='얼굴 인식을 쓸 수 없어 바로 넘어가요';later(listen,1500);return}
-  const tick=async()=>{
-    if(!alive)return;
-    const now=performance.now(),dt=now-lastT;lastT=now;
-    if(!busy&&v.readyState>=2){
-      busy=true;let ok=false;
-      try{const r=det.async?await det.detect(v):det.detect(v,now);ok=r.length>0&&facing(r[0],v)}catch(e){}
-      busy=false;
-      held=ok?held+dt:Math.max(0,held-dt*2);
-      arc.style.strokeDashoffset=342.4*(1-Math.min(held/2000,1));
-      if(held>=2000){alive=false;return listen()}
-    }
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
 
 /* ---------- 2. 인사말 듣기 ---------- */
 function listen(){
@@ -469,8 +400,8 @@ function pick(l,src){
     document.getElementById('vReset').onclick=()=>{apply();openSettings(location.hash.slice(1));close()};
   },350);
 }
-window.v2={pick,listen,idle,classify};
-idle();
+window.v2={pick,listen,classify};
+listen();
 };
 </script>
 <script>
