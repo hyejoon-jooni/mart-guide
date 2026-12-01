@@ -289,7 +289,7 @@ const css=`
 #v2 .sub{margin-top:8px;font-size:14px;color:#9b9ba2;min-height:20px}
 #v2 .btn{margin-top:24px;border:0;border-radius:12px;background:#3182f6;color:#fff;font:600 16px/1 Pretendard,system-ui;padding:16px 24px}
 #v2 .top{position:relative;width:100%;height:64px;flex:none;display:flex;align-items:center;justify-content:center}
-#v2 .top h1{margin:0;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.2px;color:#39312c}
+#v2 .top h1{display:flex;align-items:center;gap:6px;margin:0;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.2px;color:#39312c}
 #v2 .top .back{position:absolute;left:4px;top:10px;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;color:#2c2c39}
 #v2 .lis{flex:1;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;padding:62px 0 24px;box-sizing:border-box}
 #v2 .micc{width:89.25px;height:89.25px;box-sizing:border-box;border-radius:50%;background:#ebf1ff;border:5.25px solid #528af8;display:flex;align-items:center;justify-content:center;transition:box-shadow .08s}
@@ -399,7 +399,7 @@ function listen(){
    <h2 class="h2 rot" id="vMsg"></h2><p class="b1" id="vHeard"></p>
    <div class="grid">${ORDER.map(l=>`<button data-l="${l}"><span class="fw">${flag(l)}</span><span>${HELLO[l]}</span></button>`).join('')}</div></div>`;
   let i=0;const H=document.getElementById('vHdr'),M=document.getElementById('vMsg'),E=document.getElementById('vHeard');let got=false;
-  H.textContent=HDR.ko;E.textContent='“ … ”';
+  H.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Language & Currency';H.lang='en';E.textContent='“ … ”';
   const set=()=>{const l=ORDER[i];M.textContent=SAY[l];M.lang=l};
   set();every(()=>{M.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;set();M.style.opacity=1},300)},3000);
   heardHook=s=>{E.textContent=s};
