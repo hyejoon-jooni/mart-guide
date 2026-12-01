@@ -395,7 +395,7 @@ function watchGaze(v,det){
 function listen(){
   cleanup();
   root.innerHTML=`<header class="top"><h1 class="rot" id="vHdr"></h1></header>
-   <div class="lis"><div class="micc" id="vMic"><img src="../assets/v2/mic.png" alt=""></div>
+   <div class="lis"><div class="micc" id="vMic"><img src="../assets/v2/mic_hd.png" alt=""></div>
    <h2 class="h2 rot" id="vMsg"></h2><p class="b1" id="vHeard"></p>
    <div class="grid">${ORDER.map(l=>`<button data-l="${l}"><span class="fw">${flag(l)}</span><span>${HELLO[l]}</span></button>`).join('')}</div></div>`;
   let i=0;const H=document.getElementById('vHdr'),M=document.getElementById('vMsg'),E=document.getElementById('vHeard');let got=false;
