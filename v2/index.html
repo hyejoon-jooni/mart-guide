@@ -244,7 +244,7 @@ html[lang=ru] .rc-steptx p,html[lang=ru] .rc-food p{-webkit-hyphens:auto;hyphens
 
 <script>/* 시안 2: 응시 → 인사말 → 언어·통화 자동 설정 */
 window.__V2=function(ctx){
-const {S,store,route,P,IMG,T,FLAGPNG}=ctx;
+const {S,store,route,P,IMG,T,FLAGPNG,openSettings}=ctx;
 const h=location.hash.slice(1),pid=h.split('-')[0];
 if(!P[pid]||h.includes('-'))return route();
 
@@ -254,9 +254,18 @@ const FL={ko:'kr',en:'us',ja:'jp',zh:'cn',vi:'vn',ru:'ru'};
 const NAME={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文',vi:'Tiếng Việt',ru:'Русский'};
 const HELLO={ko:'안녕하세요',en:'Hello',ja:'こんにちは',zh:'你好',vi:'Xin chào',ru:'Здравствуйте'};
 const LOOK={ko:'화면을 2초간 바라봐 주세요',en:'Look at the screen for 2 seconds',ja:'画面を2秒間見つめてください',zh:'请注视屏幕2秒',vi:'Hãy nhìn vào màn hình 2 giây',ru:'Посмотрите на экран 2 секунды'};
-const SAY={ko:'우리말로 인사해 주세요',en:'Say hello in your language',ja:'あなたの言葉で挨拶してください',zh:'请用您的语言打招呼',vi:'Hãy chào bằng ngôn ngữ của bạn',ru:'Поздоровайтесь на своём языке'};
+const SAY={ko:'우리말로 인사해주세요',en:'Say hello in your language',ja:'あなたの言葉で挨拶してください',zh:'请用您的语言打招呼',vi:'Hãy chào bằng ngôn ngữ của bạn',ru:'Поздоровайтесь на своём языке'};
 const AISLE={ko:'소스류',en:'Sauces',ja:'ソース類',zh:'酱料类',vi:'Nước sốt',ru:'Соусы'};
 const FIND={ko:'식재료를 찾아보세요!',en:'Find your ingredients!',ja:'食材を探してみよう！',zh:'来找找食材吧！',vi:'Hãy tìm nguyên liệu!',ru:'Найдите ингредиенты!'};
+const HDR={ko:'언어 및 통화 설정',en:'Language & currency',ja:'言語と通貨の設定',zh:'语言和货币设置',vi:'Ngôn ngữ và tiền tệ',ru:'Язык и валюта'};
+const LIS={ko:'듣고 있어요',en:'Listening',ja:'聞いています',zh:'正在聆听',vi:'Đang nghe',ru:'Слушаю'};
+const DONE={
+ ko:['한국어로 인식했어요!','이제 한국어로 안내해드릴게요.<br>언어에 맞춘 통화 가격도 함께 알려드려요.','시작하기','언어 및 통화 재설정하기 >'],
+ en:['We recognized English!','We’ll guide you in English from now on.<br>Prices are shown in your currency, too.','Get started','Change language & currency >'],
+ ja:['日本語を認識しました！','これから日本語でご案内します。<br>通貨に合わせた価格もお知らせします。','はじめる','言語と通貨を設定し直す >'],
+ zh:['已识别为中文！','接下来将用中文为您介绍。<br>还会显示对应货币的价格。','开始','重新设置语言和货币 >'],
+ vi:['Đã nhận diện tiếng Việt!','Từ giờ chúng tôi sẽ hướng dẫn bằng tiếng Việt.<br>Giá cũng hiển thị theo tiền tệ của bạn.','Bắt đầu','Đặt lại ngôn ngữ và tiền tệ >'],
+ ru:['Распознан русский язык!','Теперь подсказки будут на русском.<br>Цены покажем и в вашей валюте.','Начать','Изменить язык и валюту >']};
 const TAP={ko:'화면을 터치해 시작하기',en:'Tap to start',ja:'タップして開始',zh:'点击开始',vi:'Chạm để bắt đầu',ru:'Нажмите, чтобы начать'};
 const qs=new URLSearchParams(location.search);
 
@@ -279,19 +288,27 @@ const css=`
 #v2 .msg{font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.4px;min-height:56px;transition:opacity .3s}
 #v2 .sub{margin-top:8px;font-size:14px;color:#9b9ba2;min-height:20px}
 #v2 .btn{margin-top:24px;border:0;border-radius:12px;background:#3182f6;color:#fff;font:600 16px/1 Pretendard,system-ui;padding:16px 24px}
-#v2 .hellos{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:24px 0 8px}
-#v2 .hellos button{display:flex;align-items:center;gap:8px;border:1px solid #f2f4f6;background:#f9fafb;border-radius:12px;padding:12px;font:500 15px/1.3 Pretendard,system-ui;color:#2c2c39;text-align:left}
-#v2 .hellos button.hit{border-color:#3182f6;background:#e8f3ff}
-#v2 .hellos img{width:24px;height:16px;border-radius:3px;flex:none}
-#v2 .mic{width:72px;height:72px;border-radius:50%;background:#e8f3ff;display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative}
-#v2 .mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #3182f6;opacity:0;transform:scale(var(--lv,1));transition:transform .08s}
-#v2 .mic.on::after{opacity:.5}
-#v2 .mode{display:flex;gap:4px;background:#f2f4f6;border-radius:10px;padding:4px;margin-top:16px}
-#v2 .mode button{border:0;background:none;border-radius:8px;padding:8px 12px;font:500 13px/1 Pretendard,system-ui;color:#63636c}
-#v2 .mode button.on{background:#fff;color:#2c2c39;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-#v2 .heard{margin-top:12px;font-size:13px;color:#63636c;min-height:18px;word-break:keep-all}
-#v2 .done .big{font-size:32px;font-weight:700;margin:12px 0 8px}
-#v2 .done img{width:60px;height:40px;border-radius:6px}
+#v2 .top{position:relative;width:100%;height:64px;flex:none;display:flex;align-items:center;justify-content:center}
+#v2 .top h1{margin:0;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.2px;color:#39312c}
+#v2 .top .back{position:absolute;left:4px;top:10px;width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;color:#2c2c39}
+#v2 .lis{flex:1;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;padding:62px 0 24px;box-sizing:border-box}
+#v2 .micc{width:89.25px;height:89.25px;box-sizing:border-box;border-radius:50%;background:#ebf1ff;border:5.25px solid #528af8;display:flex;align-items:center;justify-content:center;transition:box-shadow .08s}
+#v2 .micc img{width:60px;height:60px}
+#v2 .h2{margin:24px 20px 0;font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.96px;color:#2c2c39;text-align:center}
+#v2 .b1{margin:8px 20px 0;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:-.32px;color:#63636c;text-align:center;min-height:24px;word-break:keep-all}
+#v2 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;padding:0 20px;box-sizing:border-box;margin-top:80px}
+#v2 .grid button{height:124.5px;border:0;border-radius:9px;background:#fff;box-shadow:0 0 7.5px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;padding:0 0 15px;font:600 14px/1.5 Pretendard,system-ui;letter-spacing:-.28px;color:#2c2c39;transition:box-shadow .2s,transform .2s}
+#v2 .grid button .fw{flex:1;display:flex;align-items:center;justify-content:center}
+#v2 .grid button img{width:50.625px;height:33.75px;border-radius:4px}
+#v2 .grid button.hit{box-shadow:0 0 0 2px #3182f6,0 0 7.5px rgba(0,0,0,.06);transform:scale(1.03)}
+#v2 .grid span{white-space:nowrap}
+#v2 .fin{flex:1;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px 40px;box-sizing:border-box}
+#v2 .fin .art{width:140px;height:108px}
+#v2 .fin .h2{margin-top:24px}
+#v2 .fin .b1{margin-top:8px}
+#v2 .foot{width:100%;max-width:440px;padding:0 20px calc(43px + env(safe-area-inset-bottom));box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px}
+#v2 .go{width:100%;height:56px;border:0;border-radius:8px;background:#3182f6;color:#f6f6f6;font:600 16px/24px Pretendard,system-ui;letter-spacing:-.2px}
+#v2 .reset{border:0;background:none;padding:0;font:600 16px/24px Pretendard,system-ui;letter-spacing:-.2px;color:#63636c;text-decoration:underline}
 #v2 [hidden]{display:none!important}
 #v2.out{opacity:0;transition:opacity .4s}`;
 document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
@@ -377,16 +394,20 @@ function watchGaze(v,det){
 /* ---------- 2. 인사말 듣기 ---------- */
 function listen(){
   cleanup();
-  root.innerHTML=`<div class="st"><div class="mic" id="vMic"><svg width="28" height="28" viewBox="0 0 24 24" fill="#3182f6"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></div>
-   <div class="msg" id="vMsg"></div>
-   <div class="hellos">${ORDER.map(l=>`<button data-l="${l}">${flag(l)}<span>${HELLO[l]}</span></button>`).join('')}</div>
-   <div class="heard" id="vHeard"></div></div>`;
-  rotate(document.getElementById('vMsg'),SAY);
-  root.querySelectorAll('.hellos button').forEach(b=>b.onclick=()=>pick(b.dataset.l,'tap'));
+  root.innerHTML=`<header class="top"><h1 class="rot" id="vHdr"></h1></header>
+   <div class="lis"><div class="micc" id="vMic"><img src="../assets/v2/mic.png" alt=""></div>
+   <h2 class="h2 rot" id="vMsg"></h2><p class="b1" id="vHeard"></p>
+   <div class="grid">${ORDER.map(l=>`<button data-l="${l}"><span class="fw">${flag(l)}</span><span>${HELLO[l]}</span></button>`).join('')}</div></div>`;
+  let i=0;const H=document.getElementById('vHdr'),M=document.getElementById('vMsg'),E=document.getElementById('vHeard');let got=false;
+  const set=()=>{const l=ORDER[i];H.textContent=HDR[l];M.textContent=SAY[l];if(!got)E.textContent=LIS[l]+'…';H.lang=M.lang=l};
+  set();every(()=>{H.style.opacity=M.style.opacity=0;later(()=>{i=(i+1)%ORDER.length;set();H.style.opacity=M.style.opacity=1},300)},2500);
+  heardHook=s=>{got=true;E.textContent=s};
+  root.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>pick(b.dataset.l,'tap'));
   meter();
   listenMatch();
 }
-const heard=s=>{const e=document.getElementById('vHeard');if(e)e.textContent=s};
+let heardHook=null;
+const heard=s=>{if(heardHook)heardHook(s)};
 async function getMic(){if(!stream||!stream.getAudioTracks().length)stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});return stream}
 function meter(){
   getMic().then(s=>{
@@ -394,7 +415,7 @@ function meter(){
     const buf=new Float32Array(an.fftSize),mic=document.getElementById('vMic');let alive=true;
     stopFns.push(()=>{alive=false;ac.close()});
     const f=()=>{if(!alive)return;an.getFloatTimeDomainData(buf);let r=0;for(const x of buf)r+=x*x;r=Math.sqrt(r/buf.length);
-      if(mic){mic.classList.toggle('on',r>.02);mic.style.setProperty('--lv',1+Math.min(r*6,.6))}requestAnimationFrame(f)};f();
+      if(mic)mic.style.boxShadow=r>.02?`0 0 0 ${Math.round(Math.min(r*120,14))}px rgba(82,138,248,.18)`:'none';requestAnimationFrame(f)};f();
   }).catch(()=>{});
 }
 
@@ -430,14 +451,21 @@ function listenMatch(){
 }
 
 /* ---------- 3. 언어·통화 자동 설정 ---------- */
+const BACK='<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function pick(l,src){
-  cleanup();
-  const b=root.querySelector(`.hellos button[data-l="${l}"]`);if(b)b.classList.add('hit');
+  cleanup();heardHook=null;
+  const b=root.querySelector(`.grid button[data-l="${l}"]`);if(b)b.classList.add('hit');
   later(()=>{
-    root.innerHTML=`<div class="st done">${flag(l)}<div class="big">${HELLO[l]}!</div><div class="sub">${NAME[l]} · ${CURMAP[l]}</div></div>`;
-    S.lang=l;S.cur=CURMAP[l];S.draftLang='';S.saved=false;store.set('nfc.lang',l);store.set('nfc.cur',S.cur);
+    const D=DONE[l];
+    root.innerHTML=`<header class="top"><button class="back" id="vBack" aria-label="back">${BACK}</button></header>
+     <div class="fin" lang="${l}"><img class="art" src="../assets/v2/lang_${l}.png" alt=""><h2 class="h2">${D[0]}</h2><p class="b1">${D[1]}</p></div>
+     <div class="foot" lang="${l}"><button class="go" id="vGo">${D[2]}</button><button class="reset" id="vReset">${D[3]}</button></div>`;
     document.documentElement.lang=l;
-    later(()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}root.classList.add('out');route();later(()=>root.remove(),450)},1400);
+    const apply=()=>{S.lang=l;S.cur=CURMAP[l];S.draftLang='';S.saved=false;store.set('nfc.lang',l);store.set('nfc.cur',S.cur);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+    const close=()=>{root.classList.add('out');later(()=>root.remove(),450)};
+    document.getElementById('vBack').onclick=()=>listen();
+    document.getElementById('vGo').onclick=()=>{apply();route();close()};
+    document.getElementById('vReset').onclick=()=>{apply();openSettings(location.hash.slice(1));close()};
   },350);
 }
 window.v2={pick,listen,idle,classify};
@@ -767,7 +795,7 @@ function route(){
 let last='';
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1).split('-')[0];if(id!==last)S.flipped=false;last=id;S.draftLang='';route()});
 last=location.hash.slice(1).split('-')[0];
-if(window.__V2)window.__V2({S,store,route,P,IMG,T,FLAGPNG});else route();
+if(window.__V2)window.__V2({S,store,route,P,IMG,T,FLAGPNG,openSettings});else route();
 }
 </script>
 </body>

@@ -566,7 +566,7 @@ function route(){
 let last='';
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1).split('-')[0];if(id!==last)S.flipped=false;last=id;S.draftLang='';route()});
 last=location.hash.slice(1).split('-')[0];
-if(window.__V2)window.__V2({S,store,route,P,IMG,T,FLAGPNG});else route();
+if(window.__V2)window.__V2({S,store,route,P,IMG,T,FLAGPNG,openSettings});else route();
 }
 </script>
 </body>
