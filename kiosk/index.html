@@ -81,6 +81,15 @@ img{display:block;-webkit-user-drag:none}
 .done{position:absolute;left:20px;right:20px;top:267px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
 .done .art{width:121px;height:95px;object-fit:contain}
 
+/* 언어 선택 (기본) */
+.lsel .h1{padding:21px 20px 0}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 10px;padding:0 20px;margin:auto 0}
+.lc{height:103px;border-radius:8px;background:#fff;border:1px solid var(--g100);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:-.28px;color:var(--title);white-space:nowrap;transition:transform .15s}
+.lc img{width:74px;height:49px;border-radius:6px}
+.lc.on{border:2px solid var(--o500);box-shadow:0 0 0 3px rgba(254,152,0,.15)}
+.lc:active{transform:scale(.96)}
+.lsel .foot .btn{flex:1}
+
 /* 4. 상품 찾기 */
 .find .head{padding:21px 20px 0;display:flex;flex-direction:column;gap:8px}
 .cards2{display:flex;gap:10px;padding:0 20px;margin:auto 0}
@@ -236,12 +245,12 @@ const L={
 
 /* ---------- 새 디자인 문구 ---------- */
 const L2={
- ko:{tap:'화면을 터치해 검색하기',re:'재선택',find:'어떤 제품을 찾으세요?',findS:'찾는 방식을 선택해주세요.',here:'이 매대에서\n찾기',all:'마트 전체에서\n찾기',aisleT:'4A 매대 상품',total:n=>`총 ${n}개`,cat:'카테고리',viewAll:'전체보기',allT:'전체 상품'},
- en:{tap:'Touch the screen to search',re:'Reselect',find:'What are you looking for?',findS:'Choose how to search.',here:'Find in\nthis aisle',all:'Search the\nwhole store',aisleT:'Aisle 4A products',total:n=>`${n} items`,cat:'Categories',viewAll:'View all',allT:'All products'},
- ja:{tap:'画面をタッチして検索',re:'選び直す',find:'どの商品をお探しですか？',findS:'探し方を選んでください。',here:'この売り場で\n探す',all:'店内全体で\n探す',aisleT:'4A 売り場の商品',total:n=>`全${n}点`,cat:'カテゴリー',viewAll:'すべて見る',allT:'すべての商品'},
- zh:{tap:'触摸屏幕开始搜索',re:'重新选择',find:'您在找什么商品？',findS:'请选择查找方式。',here:'在本货架\n查找',all:'在全店\n查找',aisleT:'4A 货架商品',total:n=>`共${n}件`,cat:'类别',viewAll:'查看全部',allT:'全部商品'},
- vi:{tap:'Chạm màn hình để tìm kiếm',re:'Chọn lại',find:'Bạn đang tìm sản phẩm nào?',findS:'Chọn cách tìm kiếm.',here:'Tìm ở\nkệ này',all:'Tìm trong\ncả siêu thị',aisleT:'Sản phẩm kệ 4A',total:n=>`${n} sản phẩm`,cat:'Danh mục',viewAll:'Xem tất cả',allT:'Tất cả sản phẩm'},
- ru:{tap:'Коснитесь экрана для поиска',re:'Изменить',find:'Какой товар вы ищете?',findS:'Выберите способ поиска.',here:'Найти\nв этом ряду',all:'Искать во\nвсём магазине',aisleT:'Товары ряда 4A',total:n=>`Всего: ${n}`,cat:'Категории',viewAll:'Все',allT:'Все товары'},
+ ko:{selT:'원하시는 언어를 선택하세요.',selV:'음성으로 선택하기',tap:'화면을 터치해 검색하기',re:'재선택',find:'어떤 제품을 찾으세요?',findS:'찾는 방식을 선택해주세요.',here:'이 매대에서\n찾기',all:'마트 전체에서\n찾기',aisleT:'4A 매대 상품',total:n=>`총 ${n}개`,cat:'카테고리',viewAll:'전체보기',allT:'전체 상품'},
+ en:{selT:'Choose your language.',selV:'Choose by voice',tap:'Touch the screen to search',re:'Reselect',find:'What are you looking for?',findS:'Choose how to search.',here:'Find in\nthis aisle',all:'Search the\nwhole store',aisleT:'Aisle 4A products',total:n=>`${n} items`,cat:'Categories',viewAll:'View all',allT:'All products'},
+ ja:{selT:'ご希望の言語を選んでください。',selV:'音声で選ぶ',tap:'画面をタッチして検索',re:'選び直す',find:'どの商品をお探しですか？',findS:'探し方を選んでください。',here:'この売り場で\n探す',all:'店内全体で\n探す',aisleT:'4A 売り場の商品',total:n=>`全${n}点`,cat:'カテゴリー',viewAll:'すべて見る',allT:'すべての商品'},
+ zh:{selT:'请选择您想要的语言。',selV:'语音选择',tap:'触摸屏幕开始搜索',re:'重新选择',find:'您在找什么商品？',findS:'请选择查找方式。',here:'在本货架\n查找',all:'在全店\n查找',aisleT:'4A 货架商品',total:n=>`共${n}件`,cat:'类别',viewAll:'查看全部',allT:'全部商品'},
+ vi:{selT:'Vui lòng chọn ngôn ngữ.',selV:'Chọn bằng giọng nói',tap:'Chạm màn hình để tìm kiếm',re:'Chọn lại',find:'Bạn đang tìm sản phẩm nào?',findS:'Chọn cách tìm kiếm.',here:'Tìm ở\nkệ này',all:'Tìm trong\ncả siêu thị',aisleT:'Sản phẩm kệ 4A',total:n=>`${n} sản phẩm`,cat:'Danh mục',viewAll:'Xem tất cả',allT:'Tất cả sản phẩm'},
+ ru:{selT:'Выберите язык.',selV:'Выбрать голосом',tap:'Коснитесь экрана для поиска',re:'Изменить',find:'Какой товар вы ищете?',findS:'Выберите способ поиска.',here:'Найти\nв этом ряду',all:'Искать во\nвсём магазине',aisleT:'Товары ряда 4A',total:n=>`Всего: ${n}`,cat:'Категории',viewAll:'Все',allT:'Все товары'},
 };
 for(const l in L2)Object.assign(L[l],L2[l]);
 
@@ -316,6 +325,13 @@ R.lang=()=>{
   set();every(()=>{kSay.style.opacity=0;later(()=>{i=(i+1)%6;set();kSay.style.opacity=1},300)},3000);
   meter(kMic);
   greet(s=>kHeard.textContent='“'+s+'”',l=>pickLang(l));
+};
+R.langsel=()=>{
+  st.innerHTML=`<div class="scr lsel" lang="${S.lang}">${topBar({chip:false})}
+   <h1 class="h1">${esc(t().selT)}</h1>
+   <div class="lgrid">${LANGS.map(l=>`<button class="lc${l===S.lang?' on':''}" data-act="setlang" data-l="${l}" lang="${l}"><img src="${K}flag-${FLAG[l]}.png" alt=""><span>${HELLO[l]}</span></button>`).join('')}</div>
+   <div style="height:60px;flex:none"></div>
+   <div class="foot"><button class="btn o" data-act="voicelang">${esc(t().selV)}</button></div></div>`;
 };
 R.done=()=>{
   st.innerHTML=`<div class="scr" lang="${S.lang}">${topBar({chip:false})}
@@ -432,9 +448,11 @@ st.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='start')return go('lang',{noHist:true});
   if(a==='pick'){clean();S.lang=el.dataset.l;document.documentElement.lang=S.lang;return home()}
-  if(a==='tolang'||a==='lang'){S.hist=[];return go('lang',{noHist:true})}
+  if(a==='tolang'||a==='lang')return go('langsel');
+  if(a==='voicelang')return go('lang');
+  if(a==='setlang'){S.lang=el.dataset.l;let h;do{h=S.hist.pop()}while(h&&['langsel','lang','done'].includes(h.scr));if(h){Object.assign(S,h);return render()}return home()}
   if(a==='tofind'||a==='home')return home();
-  if(a==='back'){if(S.scr==='lang'||S.scr==='done')return reset();return back()}
+  if(a==='back'){if((S.scr==='lang'||S.scr==='done')&&!S.hist.length)return reset();return back()}
   if(a==='here')return go('aisle');
   if(a==='all')return go('cats',{set:{cat:'sauce'}});
   if(a==='viewall'){S.cat='all';return render()}
