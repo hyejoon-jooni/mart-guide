@@ -329,7 +329,7 @@ R.lang=()=>{
 R.langsel=()=>{
   st.innerHTML=`<div class="scr lsel" lang="${S.lang}">${topBar({chip:false})}
    <h1 class="h1">${esc(t().selT)}</h1>
-   <div class="lgrid">${LANGS.map(l=>`<button class="lc${l===S.lang?' on':''}" data-act="setlang" data-l="${l}" lang="${l}"><img src="${K}flag-${FLAG[l]}.png" alt=""><span>${HELLO[l]}</span></button>`).join('')}</div>
+   <div class="lgrid">${LANGS.map(l=>`<button class="lc" data-act="setlang" data-l="${l}" lang="${l}"><img src="${K}flag-${FLAG[l]}.png" alt=""><span>${HELLO[l]}</span></button>`).join('')}</div>
    <div style="height:60px;flex:none"></div>
    <div class="foot"><button class="btn o" data-act="voicelang">${esc(t().selV)}</button></div></div>`;
 };
