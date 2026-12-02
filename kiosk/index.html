@@ -369,6 +369,11 @@ R.cats=()=>{
    ${grid(ids)}</div></div>`;
   const on=st.querySelector('.cc.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
 };
+R.catgrid=()=>{
+  st.innerHTML=`<div class="scr" lang="${S.lang}">${topBar()}
+   <div class="body"><div class="sec"><div class="sh"><h2 class="h4">${esc(t().cat)}</h2><span class="n">${esc(t().total(CAT_ORDER.length))}</span></div></div>
+   <div class="grid3">${CAT_ORDER.map(k=>{const ids=inCat(k);return `<button class="pc" data-act="pickcat" data-k="${k}"><span class="im"><img src="${img(ids[0])}" alt=""></span><span class="tx"><b>${esc(catName(k))}</b><i>${esc(t().total(ids.length))}</i></span></button>`}).join('')}</div></div></div>`;
+};
 R.loc=()=>{
   const id=S.pid,p=PROD[id],c=CATS[p[0]],T=t(),here=c.code===HERE;
   let body=`<div class="ltop"><span class="im"><img src="${img(id)}" alt=""></span><div><b>${esc(pname(id))}</b><i>${price(p[3])}</i></div></div>`;
@@ -457,7 +462,8 @@ st.addEventListener('click',e=>{
   if(a==='back'){if((S.scr==='lang'||S.scr==='done')&&!S.hist.length)return reset();return back()}
   if(a==='here')return go('aisle');
   if(a==='all')return go('cats',{set:{cat:'sauce'}});
-  if(a==='viewall'){S.cat='all';return render()}
+  if(a==='viewall')return go('catgrid');
+  if(a==='pickcat'){const h=S.hist.pop();S.cat=el.dataset.k;S.scr=(h&&h.scr)||'cats';if(S.scr!=='cats')S.scr='cats';return render()}
   if(a==='cat'){S.cat=el.dataset.k;return render()}
   if(a==='prod')return go('loc',{set:{pid:el.dataset.id}});
 });
