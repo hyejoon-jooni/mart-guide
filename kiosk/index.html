@@ -83,10 +83,10 @@ img{display:block;-webkit-user-drag:none}
 
 /* 언어 선택 (기본) */
 .lsel .h1{padding:21px 20px 0}
-.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 10px;padding:0 20px;margin:auto 0}
-.lc{height:103px;border-radius:8px;background:#fff;border:1px solid var(--g100);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:14px;line-height:1.4;font-weight:600;letter-spacing:-.28px;color:var(--title);white-space:nowrap;transition:transform .15s}
-.lc img{width:74px;height:49px;border-radius:6px}
-.lc.on{border:2px solid var(--o500);box-shadow:0 0 0 3px rgba(254,152,0,.15)}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 20px;margin:auto 0}
+.lc{height:122px;border-radius:9px;background:#fff;box-shadow:var(--shadow);padding:20px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.36px;color:var(--title);white-space:nowrap;transition:transform .15s}
+.lc img{width:56px;height:37px;border-radius:5px}
+.lc span{max-width:100%;overflow:hidden}
 .lc:active{transform:scale(.96)}
 .lsel .foot .btn{flex:1}
 
@@ -327,11 +327,13 @@ R.lang=()=>{
   greet(s=>kHeard.textContent='“'+s+'”',l=>pickLang(l));
 };
 R.langsel=()=>{
+  const fitL=()=>st.querySelectorAll('.lc span').forEach(s=>{const w=s.parentNode.clientWidth-16;if(s.scrollWidth>w)s.style.fontSize=Math.floor(18*w/s.scrollWidth)+'px'});
   st.innerHTML=`<div class="scr lsel" lang="${S.lang}">${topBar({chip:false})}
    <h1 class="h1">${esc(t().selT)}</h1>
    <div class="lgrid">${LANGS.map(l=>`<button class="lc" data-act="setlang" data-l="${l}" lang="${l}"><img src="${K}flag-${FLAG[l]}.png" alt=""><span>${HELLO[l]}</span></button>`).join('')}</div>
    <div style="height:60px;flex:none"></div>
    <div class="foot"><button class="btn o" data-act="voicelang">${esc(t().selV)}</button></div></div>`;
+  fitL();
 };
 R.done=()=>{
   st.innerHTML=`<div class="scr" lang="${S.lang}">${topBar({chip:false})}
