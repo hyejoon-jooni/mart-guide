@@ -274,11 +274,7 @@ const catName=k=>CATS[k].n[li()];
 const pname=(id,l=S.lang)=>NAMES[id][l];
 const img=id=>`${A}ingredients/${id}.png`;
 const K=A+'kiosk/';
-function price(krw){
-  const c=CUR[S.lang];
-  if(c.c==='KRW')return krw.toLocaleString('ko-KR')+'원';
-  return new Intl.NumberFormat(c.loc,{style:'currency',currency:c.c,minimumFractionDigits:c.d,maximumFractionDigits:c.d}).format(krw/c.r);
-}
+function price(krw){return '₩'+krw.toLocaleString('en-US')}
 
 /* 화면 맞춤: 375×750 무대를 그대로 키움 */
 function fit(){const s=Math.min(innerWidth/375,innerHeight/750);st.style.transform=`translate(-50%,-50%) scale(${s})`}
