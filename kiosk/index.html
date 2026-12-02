@@ -310,7 +310,7 @@ R.idle=()=>{
   st.innerHTML=`<div class="scr idle"><div class="grp">
     <div class="t"><div class="a4">4A</div><div class="cat rot" id="kCat"></div></div>
     <img class="illu" src="${A}v2/sauces.png" alt="">
-    <button class="btn o" data-act="start">${IC.tap}<span class="rot" id="kTap"></span></button></div>
+    <button class="btn o" data-act="tofind">${IC.tap}<span class="rot" id="kTap"></span></button></div>
    <div class="dots"><button class="dot" data-act="start" aria-label="voice"><img class="m" src="${A}v2/mic_hd.png" alt=""></button>${fl.map(l=>`<button class="dot" data-act="pick" data-l="${l}" aria-label="${LNAME[l]}"><img class="f" src="${K}flag-${FLAG[l]}.png" alt=""></button>`).join('')}</div></div>`;
   let i=0;const a=kCat,b=kTap;
   const set=()=>{const l=LANGS[i];a.textContent=CATS.sauce.n[i];b.textContent=L[l].tap;a.lang=b.lang=l;
