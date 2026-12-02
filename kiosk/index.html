@@ -431,7 +431,7 @@ function render(){clean();document.documentElement.lang=S.scr==='idle'||S.scr===
 st.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
   if(a==='start')return go('lang',{noHist:true});
-  if(a==='pick')return pickLang(el.dataset.l);
+  if(a==='pick'){clean();S.lang=el.dataset.l;document.documentElement.lang=S.lang;return home()}
   if(a==='tolang'||a==='lang'){S.hist=[];return go('lang',{noHist:true})}
   if(a==='tofind'||a==='home')return home();
   if(a==='back'){if(S.scr==='lang'||S.scr==='done')return reset();return back()}
